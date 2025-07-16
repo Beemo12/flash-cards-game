@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>Theorie Flashcards</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Theorie Examen Flashcards</h1>
+
+  <div id="modeButtons">
+    <button onclick="showEditor()">Flashcards bewerken</button>
+    <button onclick="startGame()">Flashcards spelen</button>
+  </div>
+
+  <div id="editor" style="display:none;">
+    <div id="editorCards"></div>
+    <button onclick="addEditorCard()">Nieuwe Flashcard</button>
+  </div>
+
+  <div id="game" style="display:none;">
+    <div id="gameCard"></div>
+    <button onclick="nextCard()">Volgende</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
