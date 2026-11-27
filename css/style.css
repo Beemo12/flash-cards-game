@@ -1,0 +1,264 @@
+:root {
+  --desk: #dfe6ee;
+  --paper: #ffffff;
+  --ink: #22313f;
+  --muted: #5c6b7a;
+  --rule: #a9cbe8;
+  --margin: #e05252;
+  --line: #c4cfdb;
+
+  --font-ui: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --font-hand: "Patrick Hand", "Comic Sans MS", "Segoe Print", cursive;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: 1rem/1.55 var(--font-ui);
+}
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.lead {
+  margin: 0.5rem 0 1.5rem;
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ---------- Mode switch ---------- */
+.tabs {
+  display: inline-flex;
+  padding: 4px;
+  background: var(--paper);
+  border-radius: 999px;
+  margin-bottom: 2rem;
+}
+
+.tab {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.5rem 1.125rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.tab[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- Buttons ---------- */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  align-items: center;
+}
+
+.button {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.5625rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.button:hover { background: #f1f4f8; }
+
+.button.primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.button.danger {
+  border-color: var(--margin);
+  color: #b03030;
+}
+
+.button.small {
+  padding: 0.25rem 0.625rem;
+  font-size: 0.875rem;
+}
+
+/* ---------- The index card ---------- */
+.progress {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.card {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 5 / 3;
+  padding: 0;
+  border: 0;
+  background: none;
+  perspective: 1200px;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+.card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.card.flipped .card-inner { transform: rotateY(180deg); }
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.5rem 1.5rem;
+  border-radius: 6px;
+  backface-visibility: hidden;
+  background-color: var(--paper);
+  box-shadow: 0 1px 0 var(--line), 0 14px 28px -14px rgb(34 49 63 / 0.5);
+}
+
+/* Front: a ruled index card with a red header line */
+.card-front {
+  background-image:
+    linear-gradient(var(--margin), var(--margin)),
+    repeating-linear-gradient(to bottom, transparent 0 31px, var(--rule) 31px 32px);
+  background-size: 100% 2px, 100% 100%;
+  background-position: 0 3rem, 0 3.1rem;
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* Back: the blank side of the card */
+.card-back {
+  transform: rotateY(180deg);
+  background: #fbfcfd;
+}
+
+.card-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+  height: 2rem;
+}
+
+.card-text {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-hand);
+  font-size: clamp(1.375rem, 4.2vw, 1.875rem);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin: 0.875rem 0 1.25rem;
+}
+
+.empty {
+  background: var(--paper);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  max-width: 560px;
+}
+
+.empty p { margin: 0 0 1rem; }
+p.empty { color: var(--muted); }
+
+/* ---------- Editor ---------- */
+.edit-actions { margin-bottom: 1.25rem; }
+
+.status {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.editor-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.875rem;
+}
+
+.editor-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.875rem;
+  align-items: end;
+  padding: 1rem;
+  background: var(--paper);
+  border-left: 4px solid var(--margin);
+  border-radius: 6px;
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.field input,
+.field textarea {
+  font: 1rem/1.4 var(--font-ui);
+  color: var(--ink);
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  resize: vertical;
+  width: 100%;
+}
+
+@media (max-width: 620px) {
+  .editor-card { grid-template-columns: 1fr; }
+  .editor-card .button { justify-self: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-inner { transition: none; }
+}
+
+/* Write on the lines: the text's line height matches the 32px rules on the front */
+.card-front .card-text {
+  align-items: flex-start;
+  padding-top: 4px;
+  font-size: clamp(1.25rem, 3.6vw, 1.625rem);
+  line-height: 32px;
+}

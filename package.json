@@ -1,0 +1,9 @@
+{
+  "name": "flash-cards-game",
+  "version": "1.0.0",
+  "description": "Make your own flash cards and study them in the browser.",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}
