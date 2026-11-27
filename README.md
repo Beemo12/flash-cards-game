@@ -4,7 +4,7 @@ A flash card web app I first made to study for my driving theory exam. Make your
 
 **[Try it live](https://beemo12.github.io/flash-cards-game/)**, and click "Load the example deck" to try it straight away.
 
-<!-- Add a screenshot: drag an image into this file on GitHub -->
+<img width="723" height="877" alt="Flash cards game" src="https://github.com/user-attachments/assets/48c5ae67-9945-42c8-9b80-fd28ecafc3b7" />
 
 ## Features
 
