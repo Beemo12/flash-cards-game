@@ -2,6 +2,8 @@
 
 A flash card web app I first made to study for my driving theory exam. Make your own deck, flip through the cards, and pick up where you left off: your cards are saved in your browser.
 
+P.S I passed
+
 **[Try it live](https://beemo12.github.io/flash-cards-game/)**, and click "Load the example deck" to try it straight away.
 
 <img width="723" height="877" alt="Flash cards game" src="https://github.com/user-attachments/assets/48c5ae67-9945-42c8-9b80-fd28ecafc3b7" />
