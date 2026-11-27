@@ -54,3 +54,5 @@ npm test
 - Shuffling fairly with the Fisher–Yates algorithm
 - Making a 3D card flip with CSS, and turning it off for people who prefer reduced motion
 - Keyboard accessibility
+- That you can lose your license for doing wheelies :)
+- 
